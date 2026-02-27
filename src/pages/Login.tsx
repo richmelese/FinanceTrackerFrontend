@@ -6,12 +6,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Wallet, Loader2 } from "lucide-react";
+import { Wallet, Loader2, Eye, EyeOff } from "lucide-react"; // 👈 Add Eye and EyeOff
 import { useToast } from "@/hooks/use-toast";
 
 const Login = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false); // 👈 State for toggle
   const [submitting, setSubmitting] = useState(false);
 
   const { login } = useAuth();
@@ -21,7 +22,6 @@ const Login = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // ✅ Validate credentials
     if (!username.trim() || !password.trim()) {
       toast({
         title: "Missing credentials",
@@ -34,20 +34,16 @@ const Login = () => {
     setSubmitting(true);
 
     try {
-      // ✅ Perform login and store token in localStorage
       await login(username.trim(), password);
 
-      // ✅ Success toast
       toast({
         title: "Login successful",
         description: `Welcome back, ${username.trim()}!`,
         variant: "default",
       });
 
-      // ✅ Redirect after login
       navigate("/");
     } catch (err: any) {
-      // ✅ Error toast
       toast({
         title: "Login failed",
         description: err.message || "Invalid username or password",
@@ -81,16 +77,24 @@ const Login = () => {
               />
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2 relative">
               <Label htmlFor="password">Password</Label>
               <Input
                 id="password"
-                type="password"
+                type={showPassword ? "text" : "password"} // 👈 Toggle input type
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
                 autoComplete="current-password"
               />
+              {/* 👇 Eye icon button */}
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-[38px] text-muted-foreground"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
             </div>
 
             <Button type="submit" className="w-full" disabled={submitting}>
