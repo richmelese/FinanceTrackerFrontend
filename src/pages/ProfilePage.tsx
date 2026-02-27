@@ -58,8 +58,6 @@ export function ProfilePage() {
       const updated = await api.editProfile(formData);
       setProfile(updated.data);
       setEditMode(false);
-
-      // Display backend message if available
       setMessage(updated.message || "Profile updated successfully");
     } catch (err: any) {
       console.error(err);
@@ -86,77 +84,135 @@ export function ProfilePage() {
 
   return (
     <AppLayout>
-      <div className="max-w-lg mx-auto bg-white p-6 rounded-lg shadow">
-        <h2 className="text-xl font-semibold mb-4">Profile</h2>
+      {/* Full width page wrapper */}
+      <div className="w-full max-w-7xl mx-auto px-6 py-8 space-y-6">
 
-        {/* Backend messages */}
-        {message && <div className="mb-2 rounded-md bg-green-100 p-2 text-green-800">{message}</div>}
-        {error && <div className="mb-2 rounded-md bg-red-100 p-2 text-red-800">{error}</div>}
+        {/* Edit Profile Section */}
+        <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
+          <div className="mb-6">
+            <h2 className="text-2xl font-bold text-gray-900">Edit Profile</h2>
+            <p className="text-sm text-gray-500 mt-1">Update your account details</p>
+          </div>
 
-        {profile && (
-          <>
-            {editMode ? (
-              <form onSubmit={handleEditSubmit} className="space-y-3">
-                <div>
-                  <label className="block font-medium mb-1">Full Name</label>
-                  <input
-                    type="text"
-                    name="FullName"
-                    value={formData.FullName}
-                    onChange={handleChange}
-                    className="w-full border px-3 py-2 rounded"
-                  />
-                </div>
-                <div>
-                  <label className="block font-medium mb-1">Username</label>
-                  <input
-                    type="text"
-                    name="username"
-                    value={formData.username}
-                    onChange={handleChange}
-                    className="w-full border px-3 py-2 rounded"
-                  />
-                </div>
-                <div>
-                  <label className="block font-medium mb-1">Email</label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="w-full border px-3 py-2 rounded"
-                  />
-                </div>
+          {/* Backend messages */}
+          {message && (
+            <div className="mb-4 rounded-lg bg-green-50 p-4 text-sm text-green-700 border border-green-200">
+              {message}
+            </div>
+          )}
+          {error && (
+            <div className="mb-4 rounded-lg bg-red-50 p-4 text-sm text-red-700 border border-red-200">
+              {error}
+            </div>
+          )}
 
-                <div className="flex gap-2 mt-2">
-                  <Button type="submit">Save</Button>
-                  <Button type="button" variant="outline" onClick={() => setEditMode(false)}>
-                    Cancel
-                  </Button>
-                </div>
-              </form>
-            ) : (
-              <>
-                <div className="mb-2">
-                  <strong>Full Name:</strong> {profile.FullName}
-                </div>
-                <div className="mb-2">
-                  <strong>Username:</strong> {profile.username}
-                </div>
-                <div className="mb-4">
-                  <strong>Email:</strong> {profile.email}
-                </div>
+          {profile && (
+            <>
+              {editMode ? (
+                <form onSubmit={handleEditSubmit} className="space-y-5">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                      Full Name
+                    </label>
+                    <input
+                      type="text"
+                      name="FullName"
+                      value={formData.FullName}
+                      onChange={handleChange}
+                      className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+                      placeholder="Enter your full name"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                      Username
+                    </label>
+                    <input
+                      type="text"
+                      name="username"
+                      value={formData.username}
+                      onChange={handleChange}
+                      className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+                      placeholder="Choose a username"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                      Email
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+                      placeholder="Enter your email"
+                    />
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                      Password
+                    </label>
+                    <input
+                      type="password"
+                      placeholder="Enter new password (leave blank to keep current)"
+                      className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+                    />
+                  </div>
 
-                <div className="flex gap-2">
-                  <Button onClick={() => setEditMode(true)}>Edit Profile</Button>
-                  <Button variant="destructive" onClick={handleDelete}>
-                    Delete Account
-                  </Button>
-                </div>
-              </>
-            )}
-          </>
-        )}
+                  <div className="flex gap-3 pt-2">
+                    <Button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2.5 rounded-lg transition-colors">
+                      Save Changes
+                    </Button>
+                    <Button type="button" variant="outline" onClick={() => setEditMode(false)} className="border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 font-medium px-6 py-2.5 rounded-lg transition-colors">
+                      Cancel
+                    </Button>
+                  </div>
+                </form>
+              ) : (
+                <>
+                  <div className="space-y-4 mb-6">
+                    <div className="pb-4 border-b border-gray-100">
+                      <div className="text-sm text-gray-500 mb-1">Full Name</div>
+                      <div className="text-base font-medium text-gray-900">{profile.FullName}</div>
+                    </div>
+                    
+                    <div className="pb-4 border-b border-gray-100">
+                      <div className="text-sm text-gray-500 mb-1">Username</div>
+                      <div className="text-base font-medium text-gray-900">{profile.username}</div>
+                    </div>
+                    
+                    <div className="pb-2">
+                      <div className="text-sm text-gray-500 mb-1">Email</div>
+                      <div className="text-base font-medium text-gray-900">{profile.email}</div>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3">
+                    <Button onClick={() => setEditMode(true)} className="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2.5 rounded-lg transition-colors">
+                      Edit Profile
+                    </Button>
+                  </div>
+                </>
+              )}
+            </>
+          )}
+        </div>
+
+        {/* Delete Account Section */}
+        <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
+          <h3 className="text-xl font-bold text-gray-900 mb-2">Delete Account</h3>
+          <p className="text-sm text-gray-600 mb-5">
+            This action is irreversible. You will lose all your transaction records.
+          </p>
+          
+          <Button variant="destructive" onClick={handleDelete} className="bg-red-600 hover:bg-red-700 text-white font-medium px-6 py-2.5 rounded-lg transition-colors">
+            Delete Account
+          </Button>
+        </div>
       </div>
     </AppLayout>
   );

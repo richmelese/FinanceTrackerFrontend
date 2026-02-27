@@ -144,16 +144,16 @@ export function CategoryPage() {
   // ----------------- Extract description -----------------
   // Grab the portion around "debited from ... with transaction ID"
  // -------- Extract clean description --------
-// const descMatch = text.match(
-//   /ETB\s?[\d,]+\.\d{2}\s+debited from[\s\S]*?transaction ID:\s*\w+/i
-// );
+const descMatch = text.match(
+  /ETB\s?[\d,]+\.\d{2}\s+debited from[\s\S]*?transaction ID:\s*\w+/i
+);
 
-// let description = descMatch
-//   ? descMatch[0]
-//       .replace(/\s+/g, " ") // remove weird line breaks
-//       .trim()
-//   : "";
-const description = /debited/i.test(text) ? "debited" : "credited";
+let description = descMatch
+  ? descMatch[0]
+      .replace(/\s+/g, " ") // remove weird line breaks
+      .trim()
+  : "";
+// const description = /debited/i.test(text) ? "debited" : "credited";
 // limit to 255 chars
 if (description.length > 255) {
   description = description.slice(0, 255);
@@ -231,48 +231,50 @@ if (description.length > 255) {
         </div>
       ) : (
         <div className="space-y-2">
-          {filteredCategories.map((cat) => (
-            <div
-              key={cat.id}
-              className="flex flex-col gap-2 p-4 bg-card border rounded-xl shadow-sm"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-medium">{cat.name}</span>
-                <div className="flex gap-2">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => {
-                      setEditCategory(cat);
-                      setNameInput(cat.name);
-                      setDialogOpen(true);
-                    }}
-                  >
-                    <Pencil className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="destructive"
-                    onClick={() => setDeleteId(cat.id)}
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
-                </div>
-              </div>
+         {/* Category List */}
+{filteredCategories.map((cat) => (
+  <div
+    key={cat.id}
+    className="flex flex-col gap-2 p-4 bg-card border rounded-xl shadow-sm"
+  >
+    <div className="flex items-center justify-between">
+      <span className="font-medium">{cat.name}</span>
+      <div className="flex gap-2">
+        {/* Edit button: plain gray icon */}
+        <button
+          className="p-1 text-gray-500 hover:text-gray-700"
+          onClick={() => {
+            setEditCategory(cat);
+            setNameInput(cat.name);
+            setDialogOpen(true);
+          }}
+        >
+          <Pencil className="h-5 w-5" />
+        </button>
 
-              {/* Upload Receipt */}
-              <div className="flex items-center gap-2">
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={(e) => e.target.files?.[0] && handleUploadReceipt(e.target.files[0], cat.id)}
-                />
-                <span className="text-sm text-muted-foreground">
-                  Upload receipt & create transaction
-                </span>
-              </div>
-            </div>
-          ))}
+        {/* Delete button: plain gray icon */}
+        <button
+          className="p-1 text-gray-500 hover:text-gray-700"
+          onClick={() => setDeleteId(cat.id)}
+        >
+          <Trash2 className="h-5 w-5" />
+        </button>
+      </div>
+    </div>
+
+    {/* Upload Receipt */}
+    <div className="flex items-center gap-2">
+      <input
+        type="file"
+        accept="image/*"
+        onChange={(e) => e.target.files?.[0] && handleUploadReceipt(e.target.files[0], cat.id)}
+      />
+      <span className="text-sm text-muted-foreground">
+        Upload receipt & create transaction
+      </span>
+    </div>
+  </div>
+))}
         </div>
       )}
 
