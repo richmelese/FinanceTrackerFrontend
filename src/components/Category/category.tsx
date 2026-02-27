@@ -127,17 +127,14 @@ export function CategoryPage() {
     cat.name.toLowerCase().includes(search.toLowerCase())
   );
 
-  // ---------------- OCR & transaction logic ----------------
   const extractTransactionData = async (file: File, categoryId: number) => {
   const { data: { text } } = await Tesseract.recognize(file, "eng", { logger: m => console.log(m) });
 
   // ----------------- Extract amount -----------------
-  // Look specifically for debited/credited amounts: "ETB 1,000.00"
   const amountMatch = text.match(/ETB\s?([\d,]+\.\d{2})/i);
   const amount = amountMatch ? parseFloat(amountMatch[1].replace(/,/g, "")) : 0;
 
   // ----------------- Extract date -----------------
-  // Look for formats like 31-Aug-2025
   const dateMatch = text.match(/(\d{1,2}-[A-Za-z]{3}-\d{4})/);
   const date = dateMatch ? new Date(dateMatch[1]).toISOString().split("T")[0] : new Date().toISOString().split("T")[0];
 
@@ -150,11 +147,10 @@ const descMatch = text.match(
 
 let description = descMatch
   ? descMatch[0]
-      .replace(/\s+/g, " ") // remove weird line breaks
+      .replace(/\s+/g, " ") 
       .trim()
   : "";
-// const description = /debited/i.test(text) ? "debited" : "credited";
-// limit to 255 chars
+
 if (description.length > 255) {
   description = description.slice(0, 255);
 }
